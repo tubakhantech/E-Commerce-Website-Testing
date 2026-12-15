@@ -1,6 +1,7 @@
 
 package com.ecom;
-import com.ecommerce.Login;
+
+import com.ecommerce.User;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -15,37 +16,37 @@ public class LoginTest {
 
     @Test
     public void validLogin() {
-        boolean result = Login.login("admin", "1234");
+        boolean result = User.login("admin", "1234");
         Assert.assertTrue(result);
     }
 
     @Test
     public void invalidUsername() {
-        boolean result = Login.login("user", "1234");
+        boolean result = User.login("user", "1234");
         Assert.assertFalse(result);
     }
 
     @Test
     public void invalidPassword() {
-        boolean result = Login.login("admin", "wrong");
+        boolean result = User.login("admin", "wrong");
         Assert.assertFalse(result);
     }
 
     @Test
     public void emptyUsername() {
-        boolean result = Login.login("", "1234");
+        boolean result = User.login("", "1234");
         Assert.assertFalse(result);
     }
 
     @Test
     public void emptyPassword() {
-        boolean result = Login.login("admin", "");
+        boolean result = User.login("admin", "");
         Assert.assertFalse(result);
     }
 
     @Test
     public void nullUsername() {
-        boolean result = Login.login(null, "1234");
+        boolean result = User.login(null, "1234");
         Assert.assertFalse(result);
     }
 
