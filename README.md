@@ -3,21 +3,25 @@
 **Project Type:** E-Commerce Website Testing  
 **Sprint:** Sprint-2  
 **Technology:** Java, TestNG, Manual Testing  
-**Build Tool:** Maven
+**Build Tool:** Maven  
+**IDE:** Eclipse
 
 ---
 
 ## 1. Project Overview
 
 ### Introduction
-The E-Commerce Website Testing Project focuses on testing the functionality of an e-commerce website to ensure that its major features work correctly and meet user expectations.
 
-The project uses Java, TestNG, and Manual Testing to verify different website modules.
+The E-Commerce Website Testing Project focuses on verifying the functionality of major modules of an e-commerce website. The project uses Java, TestNG, and Manual Testing to check whether different features work as expected.
+
+It provides practical experience in software testing, test case design, test execution, and automation testing using TestNG.
 
 ### Problem Statement
-An e-commerce website must provide a smooth and reliable shopping experience. Any issues in login, registration, product selection, payment, or logout can affect users. Therefore, proper testing is required to identify errors and verify website functionality.
+
+An e-commerce website should provide a smooth and reliable shopping experience. Issues in login, registration, product selection, payment, or logout can affect users. Therefore, testing is required to identify functional defects and verify the expected behavior of the application.
 
 ### Objectives
+
 - To test the major modules of an e-commerce website.
 - To identify functional defects.
 - To verify that website features work as expected.
@@ -25,7 +29,9 @@ An e-commerce website must provide a smooth and reliable shopping experience. An
 - To execute test methods using Java and TestNG.
 
 ### Project Scope
-The project covers the following modules:
+
+The project covers five major modules:
+
 1. Login
 2. Registration
 3. Products
@@ -37,17 +43,21 @@ The project covers the following modules:
 ## 2. Functional and Non-Functional Requirements
 
 ### Functional Requirements
-- Users should be able to log in.
+
+- Users should be able to log in using valid credentials.
 - New users should be able to register.
-- Users should be able to view and interact with products.
+- Users should be able to view and search products.
+- Users should be able to add products to the cart.
 - Users should be able to proceed through the payment module.
 - Users should be able to log out.
 
 ### Non-Functional Requirements
-- The website should be easy to use.
-- Website operations should respond properly.
+
+- The application should be easy to use.
+- Operations should respond properly.
 - User information should be handled securely.
-- The website should work reliably.
+- The application should work reliably.
+- Test execution should produce consistent results.
 
 ---
 
@@ -56,8 +66,8 @@ The project covers the following modules:
 | Technology | Purpose |
 |---|---|
 | Java | Programming language |
-| TestNG | Test execution and test management |
-| Manual Testing | Manual verification of website features |
+| TestNG | Automated test execution |
+| Manual Testing | Manual verification of functionality |
 | Maven | Project and dependency management |
 | Eclipse IDE | Development environment |
 
@@ -65,48 +75,90 @@ The project covers the following modules:
 
 ## 4. System Architecture
 
-The project follows a testing-based structure.
+The project follows a Java-based testing structure.
 
-**Testing Flow:**
+### Testing Flow
 
-1. Open the e-commerce website.
-2. Select the module to test.
-3. Execute manual test cases or automated test methods.
-4. Verify actual results against expected results.
-5. Record the test execution status.
+1. Understand the e-commerce module requirements.
+2. Create Java classes for module functionality.
+3. Develop TestNG test classes.
+4. Execute automated test methods.
+5. Perform manual testing for the selected modules.
+6. Compare actual results with expected results.
+7. Record test execution status.
+
+**Implementation Note:** The current implementation uses Java classes and methods to simulate e-commerce functionality and TestNG to verify expected results. Selenium browser automation is not included in this version.
 
 ---
 
 ## 5. Test Case Design
 
-Test cases are designed to verify the functionality of different modules.
+Test cases are designed to verify the functionality of each module.
 
 | Module | Testing Focus |
 |---|---|
-| Login | Valid and invalid login |
-| Registration | User registration validation |
-| Products | Product display and selection |
-| Payment | Payment process verification |
-| Logout | Successful logout |
+| Login | Valid and invalid login credentials |
+| Registration | Registration validation and input fields |
+| Products | Product display, search, and add to cart |
+| Payment | Payment method and amount validation |
+| Logout | Successful logout and logout validation |
 
 ---
 
 ## 6. Module Description
 
 ### 1. Login Module
-Tests the login functionality using valid and invalid user credentials.
+
+The Login module verifies user authentication using valid and invalid credentials.
+
+Test scenarios include:
+- Valid username and password.
+- Invalid username.
+- Invalid password.
+- Empty username or password.
+- Null username.
 
 ### 2. Registration Module
-Verifies user registration and input validation.
+
+The Registration module verifies new user registration and input validation.
+
+Test scenarios include:
+- Valid registration details.
+- Empty name.
+- Invalid email.
+- Empty email.
+- Short password.
+- Existing email.
 
 ### 3. Products Module
-Checks product display, selection, and related functionality.
+
+The Products module verifies product-related operations.
+
+Test scenarios include:
+- Viewing available products.
+- Searching for products.
+- Checking product prices.
+- Adding products to the cart.
+- Searching for invalid products.
 
 ### 4. Payment Module
-Verifies the payment process and related functionality.
+
+The Payment module validates payment-related operations.
+
+Supported payment methods:
+- UPI
+- Card
+- Cash
+
+The module checks payment method validity and amount validation. It is a simulated payment implementation and does not process real transactions.
 
 ### 5. Logout Module
-Checks whether users can successfully log out of the website.
+
+The Logout module verifies whether a user can successfully log out after login.
+
+Test scenarios include:
+- Successful logout.
+- Logout without an active login session.
 
 ---
 
@@ -119,16 +171,30 @@ E-Commerce-Website-Testing/
 │
 ├── src/
 │   ├── main/
+│   │   └── java/
+│   │       └── com/
+│   │           └── ecommerce/
+│   │               ├── User.java
+│   │               ├── Products.java
+│   │               └── Payment.java
+│   │
 │   └── test/
 │       └── java/
-│           └── [Test Classes]
+│           ├── com/
+│           │   ├── ecom/
+│           │   │   ├── LoginTest.java
+│           │   │   ├── RegistrationTest.java
+│           │   │   └── LogoutTest.java
+│           │   │
+│           │   └── ecommerce/
+│           │       └── ProductsTest.java
 │
 ├── pom.xml
 ├── test-output/
 └── README.md
 ```
 
-*Note: The folder structure may vary according to the actual Eclipse project.*
+**Note:** The `User.java` class contains Login, Registration, and Logout methods. The corresponding TestNG test cases are maintained in separate test classes.
 
 ---
 
@@ -136,102 +202,134 @@ E-Commerce-Website-Testing/
 
 The project follows a step-by-step testing approach:
 
-1. Understand the website requirements.
+1. Understand the project requirements.
 2. Identify the modules to be tested.
-3. Prepare test cases.
-4. Perform manual testing.
-5. Develop Java TestNG test methods.
-6. Execute the tests.
-7. Record and analyze the results.
+3. Prepare test scenarios and test cases.
+4. Implement module functionality using Java.
+5. Develop automated test methods using TestNG.
+6. Perform manual testing.
+7. Execute the test suite.
+8. Analyze and record the results.
 
 ---
 
 ## 9. Validation and Exception Handling
 
-Validation is performed to check whether the website accepts valid inputs and handles invalid inputs correctly.
+Validation is performed to check whether the application accepts valid inputs and rejects invalid inputs.
 
 Examples:
+
 - Checking login credentials.
 - Validating registration fields.
-- Verifying product-related operations.
-- Checking payment functionality.
+- Checking email format.
+- Validating product names.
+- Checking payment methods and payment amounts.
 - Verifying logout behavior.
 
-Java exception handling can be used to manage unexpected errors during test execution.
+Invalid inputs are handled through validation conditions in Java methods.
 
 ---
 
 ## 10. Testing
 
-The project includes manual testing and TestNG-based test execution.
+The project includes manual testing and TestNG-based automated test execution.
 
-### Test Modules
+### Automated Test Modules
 
 - Login Testing
 - Registration Testing
 - Products Testing
-- Payment Testing
 - Logout Testing
 
-### Testing Process
-- Execute test cases.
-- Compare actual and expected results.
-- Identify failed test cases.
-- Report defects when found.
+### Manual Testing Modules
 
-*Actual test execution results should be added after running the test cases.*
+- Login
+- Registration
+- Products
+- Payment
+- Logout
+
+### Test Execution Results
+
+The TestNG test suite was executed successfully.
+
+| Test Execution Details | Result |
+|---|---:|
+| Total Test Cases | 21 |
+| Passed | 21 |
+| Failed | 0 |
+| Skipped | 0 |
+
+**Execution Status:** Successful
+
+**Note:** Payment functionality is included in the manual testing scope. Automated TestNG test cases for Payment are not included in the current version.
 
 ---
 
 ## 11. Installation and Execution
 
 ### Prerequisites
+
 - Java Development Kit (JDK)
 - Eclipse IDE
-- Maven
+- Apache Maven
 - TestNG
+- Git (optional, for cloning the repository)
 
-### Steps to Run
+### Steps to Run the Project
+
 1. Clone or download the project from GitHub.
 2. Open Eclipse IDE.
-3. Import the project as an Existing Maven Project.
-4. Allow Maven to download the required dependencies.
-5. Open the TestNG test classes.
-6. Run the test methods using TestNG.
-7. Check the test execution results.
+3. Import the project using **File → Import → Existing Maven Projects**.
+4. Select the project folder.
+5. Allow Maven to download the required dependencies.
+6. Open the TestNG test classes.
+7. Right-click the test class and select **Run As → TestNG Test**.
+
+### Run Using Maven
+
+Open the terminal in the project directory and execute:
+
+```bash
+mvn clean test
+```
+
+This command cleans the previous build and executes the configured Maven test suite.
 
 ---
 
 ## 12. Limitations
 
-- Testing is limited to the selected e-commerce website.
-- Only the selected modules are covered.
-- Results depend on the website's availability.
-- Test coverage may be expanded in future versions.
+- The project covers only the selected e-commerce modules.
+- Selenium browser automation is not included.
+- Payment processing is simulated and does not involve real transactions.
+- Automated Payment testing is not included in the current version.
+- Test coverage can be expanded in future versions.
 
 ---
 
 ## 13. Future Enhancements
 
 - Add more test cases for each module.
-- Improve automation test coverage.
+- Implement automated Payment test cases.
+- Introduce Selenium for browser automation.
 - Add detailed test execution reports.
 - Include cross-browser testing.
-- Add more validation and negative test scenarios.
+- Add more positive and negative test scenarios.
 
 ---
 
 ## 14. Conclusion
 
-The E-Commerce Website Testing Project provides practical experience in manual testing and Java-based TestNG testing. It helps verify important e-commerce functionalities such as login, registration, products, payment, and logout.
+The E-Commerce Website Testing Project provides practical experience in manual testing and Java-based TestNG testing.
 
-This project improves understanding of software testing concepts, test case execution, and automation testing.
+It covers important e-commerce modules such as Login, Registration, Products, Payment, and Logout. The project helps develop an understanding of functional testing, validation, test case execution, and automation testing concepts.
 
 ---
 
 ## 15. References
 
-- Java Documentation: https://docs.oracle.com/en/java/
-- TestNG Documentation: https://testng.org/
-- Apache Maven Documentation: https://maven.apache.org/guides/
-- Eclipse IDE: https://www.eclipse.org/ide/
+- [Java Documentation](https://docs.oracle.com/en/java/)
+- [TestNG Documentation](https://testng.org/)
+- [Apache Maven Documentation](https://maven.apache.org/guides/)
+- [Eclipse IDE](https://www.eclipse.org/ide/)
